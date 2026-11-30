@@ -49,7 +49,7 @@ Sistema web de gestão para **ONGs e igrejas católicas e evangélicas**. Vária
 
 1. Crie um repositório (por exemplo, `open-hands`) e envie o `index.html`.
 2. Em **Settings → Pages**, escolha a branch principal e a pasta raiz (`/root`).
-3. Aguarde alguns minutos e acesse `https://seu-usuario.github.io/open-hands/`.
+3. Aguarde alguns minutos e acesse `https://brunonunesdasilva427.github.io/open-hands/`.
 
 Para testar localmente, basta abrir o `index.html` no navegador.
 
