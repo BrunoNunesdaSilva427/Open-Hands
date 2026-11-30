@@ -4,8 +4,7 @@ Sistema web de gestão para **ONGs e igrejas católicas e evangélicas**. Vária
 
 **Demonstração:** `https://brunonunesdasilva427.github.io/open-hands/` (troque pelo endereço do seu GitHub Pages)
 
-> Projeto desenvolvido como Projeto de Extensão do curso de Ciência da Computação (Unopar/Anhanguera), no Programa de Contexto à Comunidade. O cenário é uma simulação: organizações, nomes e números usados nos exemplos são fictícios.
-
+> Projeto desenvolvido como Projeto de Extensão do curso de Ciência da Computação (Unopar/Anhanguera), no Programa de Contexto à Comunidade. 
 ## Funcionalidades
 
 ### Para todas as organizações
