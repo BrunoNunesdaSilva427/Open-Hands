@@ -2,7 +2,7 @@
 
 Sistema web de gestão para **ONGs e igrejas católicas e evangélicas**. Várias organizações podem se cadastrar, e cada uma gerencia apenas os seus próprios dados, que ficam **criptografados** com a senha da organização. O sistema cobre ação social (assistidos, doações, entregas, estoque e voluntários) e, no caso das igrejas, agenda de celebrações, membros, dízimos e ofertas, livro de registros, grupos, patrimônio e intenções ou pedidos de oração, sempre com relatórios de prestação de contas.
 
-**Demonstração:** `https://SEU-USUARIO.github.io/open-hands/` (troque pelo endereço do seu GitHub Pages)
+**Demonstração:** `https://brunonunesdasilva427.github.io/open-hands/` (troque pelo endereço do seu GitHub Pages)
 
 > Projeto desenvolvido como Projeto de Extensão do curso de Ciência da Computação (Unopar/Anhanguera), no Programa de Contexto à Comunidade. O cenário é uma simulação: organizações, nomes e números usados nos exemplos são fictícios.
 
