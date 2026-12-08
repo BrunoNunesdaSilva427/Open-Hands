@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Bruno Nunes da Silva">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Hands - Gestão para ONGs, igrejas e grupos culturais</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--cd:#f3f3f3;--tx:#1d1d1d;--mu:#6b6b6b;--pr:#0078d7;--pt:#fff;--bd:#c8c8c8;--dg:#e51400}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Segoe UI","Selawik","Helvetica Neue",system-ui,sans-serif;background:#fff;color:var(--tx)}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 60px;background:#fff}
+h2,h3{font-weight:300;margin:26px 0 10px}h2{font-size:28px}h3{font-size:22px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:8px}
+.top b{font-size:40px;font-weight:300;line-height:1.1}
+small,.mu{color:var(--mu)}small{display:block;font-size:14px}
+button,input,select{font:inherit}
+button{cursor:pointer;border-radius:0;padding:8px 18px;border:2px solid var(--pr);background:var(--pr);color:var(--pt)}
+button:hover{filter:brightness(1.12)}button:active{transform:scale(.97)}
+button.b2{background:transparent;color:var(--tx);border-color:var(--bd)}button.dg{border-color:var(--dg);color:var(--dg)}
+button:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+nav{display:flex;gap:18px;overflow-x:auto;margin:6px 0 10px}
+nav button{background:none;border:0;color:var(--tx);font-size:24px;font-weight:300;opacity:.45;padding:0;white-space:nowrap}
+nav button.on{opacity:1}
+.tiles,.kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:150px;gap:8px;margin:10px 0}
+.kp{grid-auto-rows:120px}
+.t,.kp div{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;padding:12px 14px;border:0;color:#fff}
+.t b,.kp b{font-size:44px;font-weight:300;line-height:1}
+.t span{font-size:16px}.t small{color:rgba(255,255,255,.9)}
+.w2{grid-column:span 2}
+.c0{background:#00aba9}.c1{background:#60a917}.c2{background:#1ba1e2}.c3{background:#fa6800}.c4{background:#d80073}.c5{background:#6a00ff}.c6{background:#c17f00}.c7{background:#647687}.neg{background:#e51400}
+.kp div:nth-child(1){background:#00aba9}.kp div:nth-child(2){background:#60a917}.kp div:nth-child(3){background:#1ba1e2}.kp div:nth-child(4){background:#fa6800}.kp div:nth-child(5){background:#d80073}
+.card{background:var(--cd);border-left:8px solid var(--pr);padding:14px 16px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card.al{border-left-color:var(--dg)}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--bd)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{font-size:14px;font-weight:400;color:var(--mu)}tr:hover td{background:rgba(127,127,127,.1)}.ac{white-space:nowrap}.ac button{padding:3px 10px;margin:0 4px 3px 0}
+tr.off td{opacity:.5}
+input,select{width:100%;padding:8px 10px;border-radius:0;border:2px solid var(--bd);background:#fff;color:var(--tx)}
+input:focus,select:focus{border-color:var(--pr);outline:0}
+label{display:block;margin:12px 0 0;font-size:14px;color:var(--mu)}label input,label select{margin-top:3px}
+dialog{border:0;border-radius:0;padding:22px;width:min(480px,94vw);background:#fff;color:var(--tx);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.55)}dialog h3{margin:0 0 6px;font-size:26px}
+#toast{position:fixed;left:0;right:0;bottom:0;background:var(--pr);color:#fff;padding:12px 18px;display:none;z-index:9}
+footer{margin-top:30px;font-size:13px;color:var(--mu)}
+.bar{height:8px;background:var(--pr);margin-top:4px}
+.sig{margin-top:60px;display:flex;gap:40px;flex-wrap:wrap}.sig div{flex:1;min-width:200px;border-top:1px solid var(--tx);padding-top:6px;text-align:center}
+#splash{position:fixed;inset:0;z-index:20;background:#00aba9;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;transition:opacity .5s,transform .5s}
+#splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#splash h1{font-size:clamp(44px,12vw,84px);font-weight:300;margin:0;line-height:1}
+#splash p{margin:0;font-size:20px;font-weight:300}
+#splash .ld{width:min(240px,60vw);height:4px;background:rgba(255,255,255,.3);margin-top:28px;overflow:hidden}
+#splash .ld i{display:block;height:100%;width:40%;background:#fff;animation:ld 1.1s ease-in-out infinite}
+#splash .by{position:absolute;bottom:28px;left:0;right:0;font-size:22px;font-weight:300}
+#splash .by b{font-weight:600}
+@keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media(prefers-reduced-motion:reduce){#splash .ld i{animation:none;width:100%}#splash{transition:none}}
+#credit{max-width:1040px;margin:0 auto;padding:0 16px 40px;font-size:20px;font-weight:300;color:var(--mu)}
+#credit b{color:var(--tx);font-weight:600}
+@media print{nav,.row,.top button,footer,.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<div id="splash" role="status"><h1>Open Hands</h1><p>Gestão para ONGs, igrejas e grupos culturais</p><div class="ld"><i></i></div><div class="by">Criado por <b>Bruno Nunes da Silva</b></div></div>
+<main id="app"></main>
+<div id="credit">Criado por <b>Bruno Nunes da Silva</b></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script>
+const $=(s,e=document)=>e.querySelector(s),K='maos_abertas_v2';
+let DB={orgs:[]};try{DB=JSON.parse(localStorage.getItem(K))||DB}catch(e){}
+let cur=null,S=null,tab='dash',q='',R={f:'',t:''};
+const TABS=[['dash','Painel'],['agenda','Agenda'],['artists','Artistas e integrantes',2],['works','Acervo e obras',2],['workshops','Oficinas',2],['enrol','Inscrições',2],['tickets','Público e ingressos',2],['bookings','Reservas de espaço',2],['cash','Financeiro',2],['projs','Projetos e editais',2],['families','Assistidos',3],['members','Membros',1],['finance','Dízimos e ofertas',1],['intents','Intenções',1],['regs','Livro de registros',1],['groups','Grupos e pastorais',1],['assets','Patrimônio',4],['items','Itens',3],['donations','Doações',3],['deliveries','Entregas',3],['volunteers','Voluntários'],['rep','Relatório'],['cfg','Ajustes']],
+vis=t=>{const m=t[2],y=T_();return!m||(m==1&&y.ch)||(m==2&&y.cu)||(m==3&&!y.cu)||(m==4&&(y.ch||y.cu))};
+const ENT={
+items:{f:[['nome','Item','text',1],['un','Unidade','opt:un|kg|cesta|litro|caixa',1],['min','Estoque mínimo','number']]},
+families:{f:[['nome','Nome','text',1],['doc','CPF ou documento','text'],['tel','Telefone','tel'],['nasc','Nascimento do titular','date0'],['membros','Pessoas na casa','number'],['bairro','Bairro','text'],['end','Endereço','text'],['prio','Prioridade','opt:Normal|Alta|Urgente'],['obs','Observações','text'],['lgpd','Consentimento LGPD: o titular autorizou o uso dos seus dados nesta organização','chk',1]]},
+donations:{f:[['data','Data','date',1],['doador','Doador','text'],['item','Item','sel:items',1],['qtd','Quantidade','number',1],['val','Validade','date0']]},
+deliveries:{f:[['data','Data','date',1],['fam','Assistido','sel:families',1],['item','Item','sel:items',1],['qtd','Quantidade','number',1],['rec','Recebido por','text']]},
+volunteers:{f:[['nome','Nome','text',1],['tel','Telefone','tel'],['func','Função','text'],['disp','Disponibilidade','text']]},
+agenda:{f:[['data','Data','date',1],['hora','Hora','time'],['tipo','Tipo','opt:@ev',1],['desc','Descrição (ex.: missa de 7º dia, procissão de Corpus Christi)','text'],['local','Local','text'],['resp','Celebrante, pastor ou responsável','text'],['equipe','Equipe escalada (nomes)','text'],['st','Situação','opt:Agendado|Realizado|Cancelado']]},
+members:{f:[['nome','Nome','text',1],['tel','Telefone','tel'],['nasc','Nascimento','date0'],['grupo','Grupo, pastoral ou ministério','text'],['desde','Membro desde','date0'],['sit','Situação','opt:Membro|Visitante|Em formação|Afastado'],['lgpd','Consentimento LGPD: o membro autorizou o uso dos seus dados','chk',1]]},
+finance:{f:[['data','Data','date',1],['tipo','Tipo','opt:Dízimo|Oferta|Coleta|Campanha|Despesa',1],['valor','Valor (R$)','number',1],['pessoa','Dizimista ou fornecedor','text'],['obs','Observações','text']]},
+regs:{f:[['data','Data','date',1],['tipo','Tipo','opt:@rg',1],['nome','Nome da pessoa ou do casal','text',1],['cel','Celebrante ou pastor','text'],['test','Padrinhos, testemunhas ou pais','text'],['liv','Livro, folha e número','text'],['obs','Observações','text'],['lgpd','Consentimento LGPD: a pessoa ou o responsável autorizou o registro','chk',1]]},
+groups:{f:[['nome','Grupo, pastoral ou ministério','text',1],['coord','Coordenador','text'],['tel','Telefone','tel'],['dia','Dia e horário das reuniões','text'],['obs','Observações','text']]},
+assets:{f:[['nome','Bem ou equipamento','text',1],['qtd','Quantidade','number'],['local','Local','text'],['est','Estado','opt:Bom|Regular|Ruim|Em manutenção'],['val','Valor estimado (R$)','number'],['obs','Observações','text']]},
+intents:{f:[['data','Data','date',1],['nome','Solicitante','text',1],['texto','Intenção ou pedido','text',1],['cel','Celebração','sel:agenda']]},
+artists:{f:[['nome','Nome','text',1],['tel','Telefone','tel'],['nasc','Nascimento','date0'],['ling','Linguagem artística','opt:Música|Teatro|Dança|Artes visuais|Artesanato|Literatura|Audiovisual|Cultura popular|Gestão cultural|Outra'],['grupo','Grupo, banda ou companhia','text'],['desde','Integrante desde','date0'],['sit','Situação','opt:Ativo|Convidado|Afastado'],['obs','Observações','text'],['lgpd','Consentimento LGPD: a pessoa autorizou o uso dos seus dados e, se for o caso, da sua imagem nas divulgações','chk',1]]},
+works:{f:[['tb','Nº de registro (gerado se vazio)','text'],['nome','Título ou nome da peça','text',1],['aut','Autor ou artista','text'],['tp','Tipo','opt:Pintura|Escultura|Fotografia|Gravura|Peça de artesanato|Livro ou documento|Instrumento|Figurino ou adereço|Outro'],['ano','Ano','text'],['tec','Técnica ou material','text'],['loc','Localização atual','text'],['est','Estado de conservação','opt:Bom|Regular|Ruim'],['sit','Situação','opt:No acervo|Exposta|Emprestada|Em restauro'],['val','Valor estimado (R$)','number'],['obs','Observações','text']]},
+workshops:{f:[['nome','Oficina ou curso','text',1],['inst','Instrutor ou facilitador','text'],['dia','Dia e horário','text'],['local','Local','text'],['vag','Vagas','number',1],['ini','Início','date0'],['fimd','Término','date0'],['st','Situação','opt:Inscrições abertas|Em andamento|Encerrada']]},
+enrol:{f:[['ofi','Oficina','sel:workshops',1],['nome','Participante','text',1],['tel','Telefone','tel'],['nasc','Nascimento','date0'],['resp','Responsável (obrigatório para menores de 18 anos)','text'],['lgpd','Consentimento LGPD: o participante ou responsável autorizou o uso dos dados','chk',1]]},
+tickets:{f:[['data','Data','date',1],['ev','Atividade','sel:agenda',1],['tp','Tipo','opt:Inteira|Meia-entrada|Gratuito|Cortesia',1],['qtd','Quantidade','number',1],['val','Valor unitário (R$, vazio para calcular)','number']]},
+bookings:{f:[['data','Data','date',1],['ini','Início','time',1],['fim','Fim','time',1],['esp','Espaço','text',1],['quem','Solicitante','text',1],['tel','Telefone','tel'],['fin','Finalidade','text'],['st','Situação','opt:Reservado|Realizado|Cancelado']]},
+cash:{f:[['data','Data','date',1],['tipo','Tipo','opt:Patrocínio|Edital ou fomento|Venda de artesanato|Doação|Aluguel de espaço|Mensalidade ou inscrição|Cachê e pagamento de artistas|Produção e materiais|Outra despesa',1],['valor','Valor (R$)','number',1],['pessoa','Pagador ou favorecido','text'],['ev','Atividade relacionada','sel:agenda'],['obs','Observações','text']]},
+projs:{f:[['nome','Projeto','text',1],['ed','Edital, lei de incentivo ou fonte','text'],['prazo','Prazo de envio','date0'],['valor','Valor solicitado (R$)','number'],['st','Situação','opt:Em elaboração|Enviado|Aprovado|Não aprovado|Em execução|Prestação de contas|Concluído'],['resp','Responsável','text'],['obs','Observações','text']]}};
+const TP={cul:{n:'Grupo, espaço ou entidade cultural',vol:'Equipe e voluntários',fn:'Função',cu:1,ag:'Programação cultural',pa:'Instrumentos e equipamentos',ev:['Espetáculo','Show','Ensaio','Ensaio aberto','Oficina','Exposição','Feira de artesanato','Sarau','Lançamento','Festival','Reunião','Outro']},ong:{n:'ONG',vol:'Voluntários',fn:'Função',ag:'Agenda',ev:['Reunião','Evento','Mutirão','Distribuição','Outro']},cat:{n:'Igreja católica',vol:'Agentes de pastoral',fn:'Pastoral',ch:1,ag:'Missas e procissões',int:'Intenções de missa',rgl:'Sacramentos',rg:['Batismo','Primeira Eucaristia','Crisma','Casamento','Unção dos enfermos','Exéquias','Outro'],ev:['Missa','Procissão','Novena','Terço','Confissão','Adoração ao Santíssimo','Batizado','Casamento','Primeira Eucaristia','Crisma','Catequese','Festa do padroeiro','Reunião','Outro']},ev:{n:'Igreja evangélica',vol:'Obreiros e voluntários',fn:'Ministério',ch:1,ag:'Cultos e eventos',int:'Pedidos de oração',rgl:'Batismos e casamentos',rg:['Batismo','Apresentação de criança','Casamento','Consagração','Reconciliação','Outro'],ev:['Culto','Escola bíblica','Célula','Vigília','Batismo','Santa ceia','Casamento','Conferência','Ensaio','Reunião','Outro']}},T_=()=>TP[(rec()||{}).tipo]||TP.ong;
+const AGC=[['data','Data','date',1],['hora','Hora','time'],['tipo','Tipo','opt:@ev',1],['desc','Título da atividade','text',1],['local','Local','text'],['resp','Artista, grupo ou responsável','text'],['equipe','Equipe escalada (nomes)','text'],['cap','Capacidade (lugares)','number'],['entr','Entrada','opt:Gratuita|Paga|Contribuição voluntária|Mediante inscrição'],['vl','Valor do ingresso inteiro (R$)','number'],['cls','Classificação indicativa','opt:Livre|10 anos|12 anos|14 anos|16 anos|18 anos'],['st','Situação','opt:Agendado|Realizado|Cancelado']],
+FF=e=>e=='agenda'&&T_().cu?AGC:ENT[e].f;
+
+const b64=u=>btoa(String.fromCharCode(...u)),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function kdf(p,salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function enc(o,k){const iv=crypto.getRandomValues(new Uint8Array(12));return{iv:b64(iv),ct:b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(o)))))}}
+async function dec(r,k){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(r.iv)},k,ub(r.ct))))}
+const rec=()=>DB.orgs.find(o=>o.id===cur),O=()=>S&&S.d;
+async function save(){try{if(S)Object.assign(rec(),await enc(S.d,S.k));localStorage.setItem(K,JSON.stringify(DB))}catch(e){toast('Sem espaço para salvar. Exporte um backup.')}}
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const fmt=d=>d?d.split('-').reverse().join('/'):'';
+const lb=x=>x.nome||fmt(x.data)+' '+x.tipo+(x.desc?' - '+x.desc:'');
+const idade=d=>{const n=new Date(d+'T12:00'),h=new Date();let a=h.getFullYear()-n.getFullYear();if(h<new Date(h.getFullYear(),n.getMonth(),n.getDate()))a--;return a};
+const num=n=>Number(n||0);
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',3200)}
+function modal(title,body,ok,lbl='Salvar'){const d=$('#dlg');d.innerHTML=`<form method="dialog"><h3>${title}</h3>${body}<div class="row"><button type="button" class="b2" id="mx">Cancelar</button><button>${lbl}</button></div></form>`;
+ $('#mx',d).onclick=()=>d.close();$('form',d).onsubmit=async e=>{e.preventDefault();if(await ok(Object.fromEntries(new FormData(e.target)))!==false)d.close()};d.showModal()}
+function dl(t,n,m){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),999)}
+function csv(head,rows,name){const c=s=>{s=String(s??'');if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};dl('\ufeff'+[head,...rows].map(r=>r.map(c).join(';')).join('\n'),name+'.csv','text/csv')}
+const show=(o,k,t,r)=>t.startsWith('sel:')?(x=>x?lb(x):'—')(o[t.slice(4)].find(x=>x.id==r[k])):t.startsWith('date')?fmt(r[k]):t=='chk'?(r[k]?'Sim':'Não'):(r[k]??'');
+const dias=r=>r.bk?Math.floor((Date.now()-r.bk)/864e5):null;
+const warn=r=>{const d=dias(r);return d===null?'nenhum backup feito ainda':d>=15?'último backup há '+d+' dias':''};
+
+function render(){const a=$('#app'),o=O();
+ if(!o){const w=DB.orgs.filter(warn).map(x=>`<div class="card al"><div>Backup pendente: <b>${esc(x.nome)}</b> — ${warn(x)}.</div></div>`).join('');
+ a.innerHTML=`<div class="top"><div><b>Open Hands</b><small>Cada organização gerencia somente os seus dados, criptografados com a senha dela</small></div></div>${w}
+ <div class="tiles"><button class="t c7 w2" data-a="new"><b>+</b><span>Cadastrar organização</span></button><button class="t c4" data-a="imp"><b>↥</b><span>Importar backup</span></button>${DB.orgs.length?'<button class="t c5" data-a="bkall"><b>↧</b><span>Backup de todas</span></button>':''}${DB.orgs.map((x,i)=>`<button class="t c${i%4}" data-a="enter" data-id="${esc(x.id)}"><b>${esc((x.nome||'?')[0])}</b><span>${esc(x.nome)}<small>${esc((TP[x.tipo]||TP.ong).n)}${x.cidade?' · '+esc(x.cidade):''}</small></span></button>`).join('')}</div><input type="file" id="fi" accept=".json" hidden>${DB.orgs.length?'':'<p class="mu">Nenhuma organização cadastrada. Comece cadastrando a primeira.</p>'}
+ <footer>Os dados ficam salvos apenas neste navegador, criptografados (AES-256). Se esquecer a senha, não há como recuperar. Exporte backups com frequência e cadastre só o necessário (LGPD). Não registre a religião ou crença dos assistidos: é dado sensível.</footer>`;return}
+ a.innerHTML=`<div class="top"><div><b>${esc(rec().nome)}</b><small>${esc(T_().n)}${rec().cidade?' · '+esc(rec().cidade):''}</small></div><button class="b2" data-a="out">Sair</button></div>
+ <nav>${TABS.filter(vis).map(([k,l])=>`<button class="${tab==k?'on':''}" data-a="tab" data-id="${k}">${k=='volunteers'?T_().vol:k=='agenda'?T_().ag:k=='intents'?T_().int||l:k=='regs'?T_().rgl||l:k=='assets'?T_().pa||l:l}</button>`).join('')}</nav><section>${view(o)}</section>`}
+
+function view(o){if(tab=='dash')return T_().cu?dashc(o):dash(o);if(tab=='rep')return rep(o);if(tab=='cfg')return cfg(o);
+ const dt=FF(tab).some(f=>f[0]=='data');
+ return`<div class="row"><button data-a="add" data-e="${tab}">Novo registro</button><button class="b2" data-a="csv" data-e="${tab}">Exportar CSV</button><input id="q" placeholder="Buscar (inclui item)" value="${esc(q)}" style="max-width:220px">${dt?`<input type="date" data-r="f" value="${R.f}" title="De" style="max-width:150px"><input type="date" data-r="t" value="${R.t}" title="Até" style="max-width:150px">`:''}</div><div id="tb">${tbl(o,tab)}</div>`}
+function tbl(o,e){const E={f:FF(e)},s=q.toLowerCase(),rows=o[e].filter(r=>(!s||E.f.some(([k,,t])=>String(show(o,k,t,r)).toLowerCase().includes(s)))&&(!r.data||((!R.f||r.data>=R.f)&&(!R.t||r.data<=R.t)))).reverse();
+ const X=r=>e=='families'?`<button class="b2" data-a="hist" data-id="${esc(r.id)}">Histórico</button><button class="b2" data-a="ina" data-id="${esc(r.id)}">${r.ativo===false?'Reativar':'Inativar'}</button><button class="b2" data-a="anon" data-id="${esc(r.id)}">Anonimizar</button>`:e=='donations'?`<button class="b2" data-a="recibo" data-id="${esc(r.id)}">Recibo</button>`:e=='finance'&&r.tipo!='Despesa'?`<button class="b2" data-a="recf" data-id="${esc(r.id)}">Recibo</button>`:e=='agenda'?`<button class="b2" data-a="div" data-id="${esc(r.id)}">Divulgar</button><button class="b2" data-a="st" data-v="Realizado" data-id="${esc(r.id)}">Realizado</button><button class="b2" data-a="st" data-v="Cancelado" data-id="${esc(r.id)}">Cancelar</button>`:e=='bookings'?`<button class="b2" data-a="st" data-e="bookings" data-v="Realizado" data-id="${esc(r.id)}">Realizado</button><button class="b2" data-a="st" data-e="bookings" data-v="Cancelado" data-id="${esc(r.id)}">Cancelar</button>`:e=='artists'||e=='enrol'?`<button class="b2" data-a="ina" data-e="${e}" data-id="${esc(r.id)}">${r.ativo===false?'Reativar':'Inativar'}</button><button class="b2" data-a="anon" data-e="${e}" data-id="${esc(r.id)}">Anonimizar</button>`:e=='cash'&&!DS.includes(r.tipo)?`<button class="b2" data-a="recc" data-id="${esc(r.id)}">Recibo</button>`:'';
+ return rows.length?`<div class="tw"><table><tr>${E.f.map(f=>`<th>${f[0]=='lgpd'?'LGPD':f[0]=='func'?T_().fn:f[1]}</th>`).join('')}<th></th></tr>${rows.map(r=>`<tr class="${r.ativo===false||r.st=='Cancelado'?'off':''}">${E.f.map(([k,,t])=>`<td>${esc(show(o,k,t,r))}</td>`).join('')}<td class="ac">${X(r)}<button class="b2" data-a="edit" data-e="${e}" data-id="${esc(r.id)}">Editar</button><button class="b2 dg" data-a="del" data-e="${e}" data-id="${esc(r.id)}">Excluir</button></td></tr>`).join('')}</table></div>`:'<p class="mu">Nenhum registro encontrado. Use “Novo registro” para adicionar.</p>'}
+
+function bdayBox(o){const y=T_();if(!y.ch&&!y.cu)return'';const m=today().slice(5,7),L=(y.cu?o.artists:o.members).filter(x=>x.ativo!==false&&(x.nasc||'').slice(5,7)==m).sort((a,b)=>a.nasc.slice(8)>b.nasc.slice(8)?1:-1);
+ return L.length?`<h2>Aniversariantes do mês</h2>${L.map(x=>`<div class="card"><div><b>${esc(x.nome)}</b><small>${x.nasc.slice(8)}/${m}${x.grupo?' · '+esc(x.grupo):''}</small></div></div>`).join('')}`:''}
+function recf(id){const o=O(),r=o.finance.find(x=>x.id==id),g=rec(),w=open('','_blank');if(!w){toast('Libere os pop-ups para imprimir o recibo');return}
+ w.document.write(`<!doctype html><meta charset="utf-8"><title>Recibo</title><body style="font:16px Segoe UI,sans-serif;max-width:600px;margin:40px auto;color:#000"><h2>${esc(g.nome)}</h2><p>${esc(g.cidade||'')}</p><h3>Recibo de ${esc(r.tipo.toLowerCase())}</h3><p>Recebemos de <b>${esc(r.pessoa||'contribuinte não identificado')}</b>, em ${fmt(r.data)}, o valor de <b>${brl(num(r.valor))}</b> (${esc(r.tipo.toLowerCase())}).</p><p>Que Deus abençoe a sua generosidade.</p><p style="margin-top:70px;border-top:1px solid #000;padding-top:6px;text-align:center">${esc(o.resp||'Responsável')}</p></body>`);w.document.close();setTimeout(()=>w.print(),300)}
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const fsum=(L,fn)=>L.filter(fn).reduce((n,r)=>n+num(r.valor),0);
+function agendaBox(o){const n=o.agenda.filter(r=>r.st!='Cancelado'&&r.st!='Realizado'&&r.data>=today()).sort((a,b)=>(a.data+(a.hora||''))>(b.data+(b.hora||''))?1:-1).slice(0,6);
+ return`<h2>Próximos compromissos</h2>`+(n.length?n.map(r=>`<div class="card"><div><b>${fmt(r.data)}${r.hora?' às '+esc(r.hora):''} — ${esc(r.tipo)}</b>${r.desc?': '+esc(r.desc):''}<small>${[r.local,r.resp,r.equipe?'Equipe: '+r.equipe:''].filter(Boolean).map(esc).join(' · ')}</small></div></div>`).join(''):'<p class="mu">Nada agendado. Use “Agendar” para marcar.</p>')}
+function finBox(o){if(!T_().ch)return'';const m=today().slice(0,7),f=r=>(r.data||'').startsWith(m),en=fsum(o.finance,r=>f(r)&&r.tipo!='Despesa'),sa=fsum(o.finance,r=>f(r)&&r.tipo=='Despesa');
+ return`<h2>Dízimos e ofertas no mês</h2><div class="tiles"><div class="t c1"><b style="font-size:26px">${brl(en)}</b><span>Entradas</span></div><div class="t c3"><b style="font-size:26px">${brl(sa)}</b><span>Despesas</span></div><div class="t ${en-sa<0?'neg':'c2'}"><b style="font-size:26px">${brl(en-sa)}</b><span>Saldo do mês</span></div></div>`}
+function finRep(o){const ok=r=>(!R.f||r.data>=R.f)&&(!R.t||r.data<=R.t),ag=o.agenda.filter(r=>ok(r)&&r.st=='Realizado').length;let h=`<p>Compromissos realizados no período: <b>${ag}</b>.</p>`;
+ if(T_().ch){h+=`<p>${esc(T_().rgl)} registrados no período: <b>${o.regs.filter(ok).length}</b>.</p>`;const en=fsum(o.finance,r=>ok(r)&&r.tipo!='Despesa'),sa=fsum(o.finance,r=>ok(r)&&r.tipo=='Despesa');h+=`<p>Entradas (dízimos, ofertas, coletas e campanhas): <b>${brl(en)}</b> · Despesas: <b>${brl(sa)}</b> · Saldo: <b>${brl(en-sa)}</b>.</p>`}return h}
+const DS=['Cachê e pagamento de artistas','Produção e materiais','Outra despesa'],
+rtk=r=>num(r.qtd)*num(r.val),
+pub=(o,ev)=>o.tickets.filter(r=>r.ev==ev).reduce((n,r)=>n+num(r.qtd),0),
+cfin=(o,ok)=>{const bi=o.tickets.filter(ok).reduce((n,r)=>n+rtk(r),0),ou=o.cash.filter(r=>ok(r)&&!DS.includes(r.tipo)).reduce((n,r)=>n+num(r.valor),0),de=o.cash.filter(r=>ok(r)&&DS.includes(r.tipo)).reduce((n,r)=>n+num(r.valor),0);return{bi,ou,de,sa:bi+ou-de}},
+byDt=(a,b)=>(a.data+(a.hora||''))>(b.data+(b.hora||''))?1:-1,
+m6=()=>{const ms=[],d=new Date();for(let i=5;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);ms.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'))}return ms};
+function pubChart(o){const ms=m6(),A=ms.map(m=>o.tickets.filter(r=>(r.data||'').startsWith(m)).reduce((n,r)=>n+num(r.qtd),0)),mx=Math.max(1,...A);
+ return`<svg viewBox="0 0 600 210" style="width:100%;max-width:640px;background:#fff" role="img" aria-label="Público por mês">${ms.map((m,i)=>{const x=20+i*95,h=A[i]/mx*150;return`<rect x="${x+20}" y="${170-h}" width="50" height="${h}" fill="#00aba9"/><text x="${x+45}" y="${165-h}" font-size="11" text-anchor="middle" fill="#444">${A[i]||''}</text><text x="${x+45}" y="192" font-size="12" text-anchor="middle" fill="#444">${m.slice(5)}/${m.slice(2,4)}</text>`}).join('')}<line x1="10" x2="590" y1="170" y2="170" stroke="#c8c8c8"/></svg><div class="mu">Público registrado nos últimos 6 meses</div>`}
+function dashc(o){const T=(n,l,t,c,w)=>`<button class="t ${c} ${w||''}" data-a="tab" data-id="${t}"><b>${n}</b><span>${l}</span></button>`,Q=(l,e,c)=>`<button class="t ${c}" data-a="add" data-e="${e}"><b>+</b><span>${l}</span></button>`,
+ m=today().slice(0,7),mo=r=>(r.data||'').startsWith(m),f=cfin(o,mo),w=warn(rec()),
+ up=o.agenda.filter(r=>r.st!='Cancelado'&&r.st!='Realizado'&&r.data>=today()),
+ lot=up.filter(r=>num(r.cap)>0).sort(byDt).slice(0,5),
+ lim=new Date(Date.now()+30*864e5).toISOString().slice(0,10),
+ pj=o.projs.filter(r=>r.prazo&&r.prazo<=lim&&r.st=='Em elaboração').sort((a,b)=>a.prazo>b.prazo?1:-1),
+ bk=o.bookings.filter(r=>r.st=='Reservado'&&r.data>=today()).sort((a,b)=>(a.data+a.ini)>(b.data+b.ini)?1:-1).slice(0,5),
+ pm=o.tickets.filter(mo).reduce((n,r)=>n+num(r.qtd),0);
+ return`${w?`<div class="card al"><div>Backup pendente: ${w}.</div><button data-a="bak">Fazer backup</button></div>`:''}
+ <div class="tiles">${T(o.artists.filter(x=>x.ativo!==false).length,'Artistas e integrantes','artists','c0','w2')}${T(up.length,'Próximas atividades','agenda','c1')}${T(o.workshops.filter(x=>x.st!='Encerrada').length,'Oficinas ativas','workshops','c2')}${T(pm,'Público no mês','tickets','c3')}${Q('Agendar','agenda','c4')}${Q('Registrar público','tickets','c5')}${Q('Reservar espaço','bookings','c6')}${Q('Novo lançamento','cash','c2')}${T('↗','Relatório','rep','c7')}</div>
+ ${agendaBox(o)}${bdayBox(o)}
+ ${lot.length?`<h2>Lotação das próximas atividades</h2>${lot.map(r=>{const u=pub(o,r.id),p=Math.min(100,u/num(r.cap)*100);return`<div class="card"><div style="flex:1">${fmt(r.data)} - ${esc(r.desc||r.tipo)}<div class="bar" style="width:${p}%"></div></div><b>${u}/${num(r.cap)}</b></div>`}).join('')}`:''}
+ ${pj.length?`<h2>Prazos de projetos e editais</h2>${pj.map(r=>`<div class="card al"><div><b>${esc(r.nome)}</b>${r.ed?' ('+esc(r.ed)+')':''}<small>${r.prazo<today()?'Prazo vencido em ':'Prazo em '}${fmt(r.prazo)}</small></div></div>`).join('')}`:''}
+ ${bk.length?`<h2>Próximas reservas de espaço</h2>${bk.map(r=>`<div class="card"><div><b>${fmt(r.data)} ${esc(r.ini)}–${esc(r.fim)}</b> — ${esc(r.esp)}<small>${esc(r.quem)}${r.fin?' · '+esc(r.fin):''}</small></div></div>`).join('')}`:''}
+ <h2>Finanças do mês</h2><div class="tiles"><div class="t c1"><b style="font-size:26px">${brl(f.bi+f.ou)}</b><span>Receitas</span></div><div class="t c3"><b style="font-size:26px">${brl(f.de)}</b><span>Despesas</span></div><div class="t ${f.sa<0?'neg':'c2'}"><b style="font-size:26px">${brl(f.sa)}</b><span>Saldo do mês</span></div></div>
+ <h2>Público por mês</h2>${pubChart(o)}`}
+function repc(o){const r=rec(),ok=x=>(!R.f||x.data>=R.f)&&(!R.t||x.data<=R.t),ev=o.agenda.filter(x=>ok(x)&&x.st=='Realizado'),tk=o.tickets.filter(ok),pu=tk.reduce((n,x)=>n+num(x.qtd),0),f=cfin(o,ok),mp={},g=k=>mp[k]=mp[k]||{n:0,p:0},lg={};
+ ev.forEach(x=>g(x.tipo).n++);tk.forEach(x=>{const a=o.agenda.find(y=>y.id==x.ev);g(a?a.tipo:'Não informado').p+=num(x.qtd)});
+ const at=o.artists.filter(x=>x.ativo!==false);at.forEach(x=>{const k=x.ling||'Não informado';lg[k]=(lg[k]||0)+1});
+ const row=(a,b,c)=>`<tr><td>${esc(a)}</td><td>${b}</td>${c===undefined?'':`<td>${c}</td>`}</tr>`,nd='<tr><td class="mu">Sem dados</td><td></td></tr>';
+ return`<div class="row noprint"><label style="margin:0">De <input type="date" data-r="f" value="${R.f}"></label><label style="margin:0">Até <input type="date" data-r="t" value="${R.t}"></label><button data-a="print">Imprimir</button><button class="b2" data-a="repcsv">Exportar CSV</button></div>
+ <h3>Relatório de prestação de contas - ${esc(r.nome)}</h3><p class="mu">${esc(T_().n)} · ${esc(r.cidade||'')}${o.resp?' · Responsável: '+esc(o.resp):''}<br>Período: ${R.f?fmt(R.f):'início'} a ${R.t?fmt(R.t):'hoje'} · emitido em ${fmt(today())}</p>
+ <div class="kp"><div><b>${ev.length}</b>atividades realizadas</div><div><b>${pu}</b>pessoas no público</div><div><b>${o.enrol.filter(x=>x.ativo!==false).length}</b>inscrições em oficinas</div><div><b>${at.length}</b>artistas e integrantes</div><div><b>${o.bookings.filter(x=>ok(x)&&x.st!='Cancelado').length}</b>reservas de espaço</div></div>
+ <p>Bilheteria: <b>${brl(f.bi)}</b> · Outras receitas: <b>${brl(f.ou)}</b> · Despesas: <b>${brl(f.de)}</b> · Saldo: <b>${brl(f.sa)}</b>.</p>
+ <div class="row" style="align-items:flex-start"><div class="tw" style="flex:1;min-width:240px"><table><tr><th>Tipo de atividade</th><th>Realizadas</th><th>Público</th></tr>${Object.entries(mp).map(([k,v])=>row(k,v.n,v.p)).join('')||nd}</table></div><div class="tw" style="flex:1;min-width:240px"><table><tr><th>Linguagem artística</th><th>Pessoas</th></tr>${Object.entries(lg).map(([k,v])=>row(k,v)).join('')||nd}</table></div></div>
+ <div class="tw" style="margin-top:8px"><table><tr><th>Projeto</th><th>Fonte</th><th>Situação</th></tr>${o.projs.map(x=>row(x.nome,esc(x.ed||''),esc(x.st||''))).join('')||nd}</table></div>
+ <div class="sig"><div>${esc(o.resp||'Responsável')}<br><small>Assinatura do responsável</small></div><div>Data: ____/____/______</div></div>`}
+function csvc(o){const ok=x=>(!R.f||x.data>=R.f)&&(!R.t||x.data<=R.t),rows=[...o.agenda.filter(x=>ok(x)&&x.st=='Realizado').map(x=>['Atividade',fmt(x.data),x.tipo+(x.desc?': '+x.desc:''),pub(o,x.id),'']),...o.tickets.filter(ok).map(x=>['Bilheteria',fmt(x.data),show(o,'ev','sel:agenda',x)+' ('+x.tp+')',x.qtd,rtk(x)]),...o.cash.filter(ok).map(x=>[DS.includes(x.tipo)?'Despesa':'Receita',fmt(x.data),x.tipo+(x.pessoa?' - '+x.pessoa:''),'',x.valor])];csv(['Tipo','Data','Descrição','Público','Valor (R$)'],rows,'relatorio-cultural-'+today())}
+function divulga(id){const o=O(),r=o.agenda.find(x=>x.id==id),g=rec(),L=[`*${r.tipo}${r.desc?': '+r.desc:''}*`,`Data: ${fmt(r.data)}${r.hora?' às '+r.hora:''}`];
+ if(r.local)L.push('Local: '+r.local);
+ if(r.resp)L.push('Com: '+r.resp);
+ if(r.entr)L.push('Entrada: '+r.entr.toLowerCase()+(r.entr=='Paga'&&num(r.vl)?' ('+brl(num(r.vl))+')':''));
+ if(r.cls&&r.cls!='Livre')L.push('Classificação indicativa: '+r.cls);
+ L.push('Realização: '+g.nome+(g.cidade?' - '+g.cidade:''),'Venha participar!');
+ modal('Divulgar atividade',`<label>Texto para compartilhar<textarea id="dv" rows="9" style="width:100%;font:inherit;padding:8px;border:2px solid var(--bd)">${esc(L.join('\n'))}</textarea></label><div class="row"><button type="button" data-a="cp">Copiar texto</button><button type="button" class="b2" data-a="wa">WhatsApp</button><button type="button" class="b2" data-a="poster" data-id="${esc(id)}">Cartaz</button></div>`,()=>{},'Fechar')}
+const copia=()=>{const t=$('#dv');navigator.clipboard?navigator.clipboard.writeText(t.value).then(()=>toast('Texto copiado'),()=>{t.select();document.execCommand('copy');toast('Texto copiado')}):(t.select(),document.execCommand('copy'),toast('Texto copiado'))},
+wapp=()=>window.open('https://wa.me/?text='+encodeURIComponent($('#dv').value),'_blank','noopener');
+function poster(id){const o=O(),r=o.agenda.find(x=>x.id==id),g=rec(),w=open('','_blank');if(!w){toast('Libere os pop-ups para imprimir o cartaz');return}
+ w.document.write(`<!doctype html><meta charset="utf-8"><title>Cartaz</title><body style="font:20px Segoe UI,sans-serif;margin:0;color:#fff;background:#00aba9;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:60px;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact"><p style="font-size:26px;margin:0;font-weight:300">${esc(r.tipo)}</p><h1 style="font-size:72px;font-weight:300;margin:10px 0 30px;line-height:1.05">${esc(r.desc||r.tipo)}</h1><p style="font-size:34px;margin:0">${fmt(r.data)}${r.hora?' às '+esc(r.hora):''}</p>${r.local?`<p style="font-size:28px;margin:6px 0">${esc(r.local)}</p>`:''}${r.resp?`<p style="font-size:24px;margin:6px 0">Com ${esc(r.resp)}</p>`:''}${r.entr?`<p style="font-size:24px;margin:6px 0">Entrada: ${esc(r.entr.toLowerCase())}${r.entr=='Paga'&&num(r.vl)?' - '+brl(num(r.vl)):''}</p>`:''}${r.cls&&r.cls!='Livre'?`<p style="font-size:20px;margin:6px 0">Classificação indicativa: ${esc(r.cls)}</p>`:''}<p style="margin-top:60px;font-size:24px;font-weight:300">${esc(g.nome)}${g.cidade?' · '+esc(g.cidade):''}</p></body>`);w.document.close();setTimeout(()=>w.print(),300)}
+function recc(id){const o=O(),r=o.cash.find(x=>x.id==id),g=rec(),w=open('','_blank');if(!w){toast('Libere os pop-ups para imprimir o recibo');return}
+ w.document.write(`<!doctype html><meta charset="utf-8"><title>Recibo</title><body style="font:16px Segoe UI,sans-serif;max-width:600px;margin:40px auto;color:#000"><h2>${esc(g.nome)}</h2><p>${esc(g.cidade||'')}</p><h3>Recibo</h3><p>Recebemos de <b>${esc(r.pessoa||'pagador não identificado')}</b>, em ${fmt(r.data)}, o valor de <b>${brl(num(r.valor))}</b> (${esc(r.tipo.toLowerCase())}).</p><p>Agradecemos o apoio às atividades culturais.</p><p style="margin-top:70px;border-top:1px solid #000;padding-top:6px;text-align:center">${esc(o.resp||'Responsável')}</p></body>`);w.document.close();setTimeout(()=>w.print(),300)}
+function stock(o){const m={};o.items.forEach(i=>m[i.id]={i,q:0});o.donations.forEach(r=>m[r.item]&&(m[r.item].q+=num(r.qtd)));o.deliveries.forEach(r=>m[r.item]&&(m[r.item].q-=num(r.qtd)));return Object.values(m)}
+const saldo=(o,id,ex)=>{let n=0;o.donations.forEach(r=>r.item==id&&(n+=num(r.qtd)));o.deliveries.forEach(r=>r.item==id&&r.id!=ex&&(n-=num(r.qtd)));return n};
+function chart(o){const ms=[],d=new Date();for(let i=5;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);ms.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'))}
+ const sm=(L,m)=>L.filter(r=>(r.data||'').startsWith(m)).reduce((n,r)=>n+num(r.qtd),0),A=ms.map(m=>sm(o.donations,m)),B=ms.map(m=>sm(o.deliveries,m)),mx=Math.max(1,...A,...B);
+ return`<svg viewBox="0 0 600 210" style="width:100%;max-width:640px;background:#fff" role="img" aria-label="Doações e entregas por mês">${ms.map((m,i)=>{const x=20+i*95,h1=A[i]/mx*150,h2=B[i]/mx*150;return`<rect x="${x}" y="${170-h1}" width="34" height="${h1}" fill="#60a917"/><rect x="${x+38}" y="${170-h2}" width="34" height="${h2}" fill="#1ba1e2"/><text x="${x+17}" y="${165-h1}" font-size="11" text-anchor="middle" fill="#444">${A[i]||''}</text><text x="${x+55}" y="${165-h2}" font-size="11" text-anchor="middle" fill="#444">${B[i]||''}</text><text x="${x+36}" y="192" font-size="12" text-anchor="middle" fill="#444">${m.slice(5)}/${m.slice(2,4)}</text>`}).join('')}<line x1="10" x2="590" y1="170" y2="170" stroke="#c8c8c8"/></svg><div class="mu"><span style="color:#60a917">■</span> Doações &nbsp; <span style="color:#1ba1e2">■</span> Entregas (unidades, últimos 6 meses)</div>`}
+function dash(o){const st=stock(o),T=(n,l,t,c,w)=>`<button class="t ${c} ${w||''}" data-a="tab" data-id="${t}"><b>${n}</b><span>${l}</span></button>`,Q=(l,e,c)=>`<button class="t ${c}" data-a="add" data-e="${e}"><b>+</b><span>${l}</span></button>`,
+ lim=new Date(Date.now()+30*864e5).toISOString().slice(0,10),ven=o.donations.filter(r=>r.val&&r.val<=lim).sort((a,b)=>a.val>b.val?1:-1).slice(0,8),
+ m={};o.donations.forEach(r=>{const n=(r.doador||'').trim()||'Anônimo';m[n]=(m[n]||0)+num(r.qtd)});const top=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=top[0]?top[0][1]:1,w=warn(rec());
+ return`${w?`<div class="card al"><div>Backup pendente: ${w}.</div><button data-a="bak">Fazer backup</button></div>`:''}
+ <div class="tiles">${T(o.families.filter(f=>f.ativo!==false).length,'Assistidos ativos','families','c0','w2')}${T(o.donations.length,'Doações','donations','c1')}${T(o.deliveries.length,'Entregas','deliveries','c2')}${T(o.volunteers.length,T_().vol,'volunteers','c3')}${Q('Novo assistido','families','c4')}${Q('Nova doação','donations','c5')}${Q('Nova entrega','deliveries','c6')}${Q('Agendar','agenda','c2')}${T('↗','Relatório','rep','c7')}</div>
+ ${agendaBox(o)}${bdayBox(o)}${finBox(o)}<h2>Estoque</h2>${st.length?`<div class="tiles">${st.map(x=>{const low=x.q<0||(num(x.i.min)>0&&x.q<=num(x.i.min));return`<div class="t ${low?'neg':'c1'}"><b>${x.q}</b><span>${esc(x.i.nome)} (${esc(x.i.un)})${low?`<small>${x.q<0?'saldo negativo':'abaixo do mínimo ('+num(x.i.min)+')'}</small>`:''}</span></div>`}).join('')}</div>`:'<p class="mu">Cadastre itens na aba Itens e registre doações para ver o saldo.</p>'}
+ ${ven.length?`<h2>Validade</h2>${ven.map(r=>`<div class="card al"><div><b>${esc(show(o,'item','sel:items',r))}</b> (${esc(r.doador||'Anônimo')}, ${num(r.qtd)})<small>${r.val<today()?'Vencido em ':'Vence em '}${fmt(r.val)}</small></div></div>`).join('')}`:''}
+ <h2>Doações x entregas</h2>${chart(o)}
+ <h2>Maiores doadores</h2>${top.length?top.map(([n,v])=>`<div class="card"><div style="flex:1">${esc(n)}<div class="bar" style="width:${v/mx*100}%"></div></div><b>${v}</b></div>`).join('')+'<small>Soma das quantidades registradas</small>':'<p class="mu">Sem doações ainda.</p>'}`}
+
+function calc(o){const ok=r=>(!R.f||r.data>=R.f)&&(!R.t||r.data<=R.t),d=o.donations.filter(ok),v=o.deliveries.filter(ok),s=a=>a.reduce((n,r)=>n+num(r.qtd),0);return{d,v,sd:s(d),sv:s(v),fam:new Set(v.map(r=>r.fam)).size}}
+function rep(o){if(T_().cu)return repc(o);const c=calc(o),r=rec(),fs=[...new Set(c.v.map(x=>x.fam))].map(i=>o.families.find(f=>f.id==i)).filter(Boolean),
+ fx=f=>{if(!f.nasc)return'Não informado';const a=new Date().getFullYear()-num(f.nasc.slice(0,4));return a<12?'0 a 11 anos':a<18?'12 a 17 anos':a<60?'18 a 59 anos':'60 anos ou mais'},
+ cnt=fn=>{const m={};fs.forEach(f=>{const k=fn(f)||'Não informado';m[k]=(m[k]||0)+1});return Object.entries(m).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('')||'<tr><td class="mu">Sem dados</td><td></td></tr>'};
+ return`<div class="row noprint"><label style="margin:0">De <input type="date" data-r="f" value="${R.f}"></label><label style="margin:0">Até <input type="date" data-r="t" value="${R.t}"></label><button data-a="print">Imprimir</button><button class="b2" data-a="repcsv">Exportar CSV</button></div>
+ <h3>Relatório de prestação de contas - ${esc(r.nome)}</h3><p class="mu">${esc(T_().n)} · ${esc(r.cidade||'')}${o.resp?' · Responsável: '+esc(o.resp):''}<br>Período: ${R.f?fmt(R.f):'início'} a ${R.t?fmt(R.t):'hoje'} · emitido em ${fmt(today())}</p>
+ <div class="kp"><div><b>${c.d.length}</b>doações recebidas</div><div><b>${c.sd}</b>unidades doadas</div><div><b>${c.v.length}</b>entregas</div><div><b>${c.sv}</b>unidades entregues</div><div><b>${c.fam}</b>famílias atendidas</div></div>
+ ${finRep(o)}<div class="row" style="align-items:flex-start"><div class="tw" style="flex:1;min-width:240px"><table><tr><th>Faixa etária do titular</th><th>Famílias</th></tr>${cnt(fx)}</table></div><div class="tw" style="flex:1;min-width:240px"><table><tr><th>Bairro</th><th>Famílias</th></tr>${cnt(f=>(f.bairro||'').trim())}</table></div></div>
+ <div class="sig"><div>${esc(o.resp||'Responsável')}<br><small>Assinatura do responsável</small></div><div>Data: ____/____/______</div></div>`}
+
+function cfg(o){const w=warn(rec());return`<div class="card"><div><b>Backup desta organização</b><small>Arquivo criptografado: só abre com a senha. ${w?'Atenção: '+w+'.':'Backup em dia.'}</small></div><button data-a="bak">Exportar .json</button></div>
+ <div class="card"><div><b>Backup de todas as organizações</b><small>Um único arquivo criptografado com todas.</small></div><button class="b2" data-a="bkall">Exportar tudo</button></div>
+ <div class="card"><div><b>Alterar senha</b></div><button class="b2" data-a="pw">Alterar</button></div>
+ <div class="card"><div><b>Excluir esta organização</b><small>Apaga todos os dados deste navegador.</small></div><button class="b2 dg" data-a="rm">Excluir</button></div>`}
+
+function fld([k,l,t,req],r,o){const v=r[k]??(t=='date'?today():''),n=`name="${k}"`,rq=req?'required':'';
+ if(t=='chk')return`<label style="display:flex;gap:8px;align-items:flex-start;color:var(--tx)"><input type="checkbox" ${n} ${r[k]?'checked':''} ${rq} style="width:auto;margin-top:5px">${l}</label>`;
+ if(t.startsWith('sel:'))return`<label>${l}<select ${n} ${rq}><option value="">Selecione</option>${o[t.slice(4)].filter(x=>x.ativo!==false||x.id==v).map(x=>`<option value="${esc(x.id)}" ${x.id==v?'selected':''}>${esc(lb(x))}${x.un?' ('+esc(x.un)+')':''}</option>`).join('')}</select></label>`;
+ if(t.startsWith('opt:'))return`<label>${l}<select ${n}>${(t[4]=='@'?T_()[t.slice(5)]:t.slice(4).split('|')).map((x,i)=>`<option ${x==v||(!v&&!i)?'selected':''}>${x}</option>`).join('')}</select></label>`;
+ return`<label>${l}<input ${n} type="${t.startsWith('date')?'date':t}" value="${esc(v)}" ${rq} ${t=='number'?'min="0" step="any"':''}></label>`}
+function edit(e,id){const o=O(),r=id?o[e].find(x=>x.id==id):{};
+ if(e=='deliveries'&&!o.families.some(f=>f.ativo!==false)){toast('Cadastre um assistido ativo antes de registrar entregas');return}
+ if((e=='deliveries'||e=='donations')&&!o.items.length){toast('Cadastre um item na aba Itens primeiro');return}
+ if(e=='tickets'&&!o.agenda.length){toast('Agende uma atividade antes de registrar o público');return}
+ if(e=='enrol'&&!o.workshops.length){toast('Cadastre uma oficina antes de registrar inscrições');return}
+ modal(id?'Editar registro':'Novo registro',FF(e).map(f=>fld(f[0]=='func'?[f[0],T_().fn,f[2]]:f,r,o)).join(''),v=>{
+  FF(e).forEach(([k,,t])=>{if(t=='chk')v[k]=!!v[k]});
+  if(e=='families'){const d=v.doc.replace(/\D/g,''),n=v.nome.trim().toLowerCase(),
+   dup=o.families.find(x=>x.id!=id&&((d&&(x.doc||'').replace(/\D/g,'')==d)||(x.nome.trim().toLowerCase()==n&&x.tel&&x.tel==v.tel)));
+   if(dup&&!confirm('Já existe um cadastro parecido: '+dup.nome+'. Salvar mesmo assim?'))return false}
+  if(e=='deliveries'){const s=saldo(o,v.item,id);if(num(v.qtd)>s){toast('Estoque insuficiente. Saldo atual: '+s);return false}
+   if(o.deliveries.some(x=>x.id!=id&&x.fam==v.fam&&x.data.slice(0,7)==v.data.slice(0,7))&&!confirm('Este assistido já recebeu entrega neste mês. Registrar mesmo assim?'))return false}
+  if(e=='agenda'&&v.local&&o.agenda.some(x=>x.id!=id&&x.st!='Cancelado'&&x.data==v.data&&x.hora==v.hora&&(x.local||'').trim().toLowerCase()==v.local.trim().toLowerCase())&&!confirm('Já há uma atividade neste local, data e horário. Agendar mesmo assim?'))return false;
+  if(e=='artists'){const n=v.nome.trim().toLowerCase();if(o.artists.some(x=>x.id!=id&&x.nome.trim().toLowerCase()==n&&(!v.tel||x.tel==v.tel))&&!confirm('Já existe um cadastro parecido. Salvar mesmo assim?'))return false}
+  if(e=='works'){v.tb=(v.tb||'').trim()||String(Math.max(0,...o.works.map(x=>num(x.tb)))+1).padStart(4,'0');if(o.works.some(x=>x.id!=id&&x.tb==v.tb)){toast('Já existe uma peça com este número de registro');return false}}
+  if(e=='tickets'){const ev=o.agenda.find(x=>x.id==v.ev),pr=num(ev&&ev.vl);if(v.tp=='Gratuito'||v.tp=='Cortesia')v.val=0;else if(v.val==='')v.val=v.tp=='Meia-entrada'?pr/2:pr;
+   if(ev&&num(ev.cap)>0){const u=o.tickets.filter(x=>x.ev==v.ev&&x.id!=id).reduce((n,x)=>n+num(x.qtd),0);if(u+num(v.qtd)>num(ev.cap)){toast('Lotação excedida. Lugares restantes: '+Math.max(0,num(ev.cap)-u));return false}}}
+  if(e=='enrol'){const w=o.workshops.find(x=>x.id==v.ofi);
+   if(w&&o.enrol.filter(x=>x.ofi==v.ofi&&x.id!=id&&x.ativo!==false).length>=num(w.vag)){toast('Oficina sem vagas disponíveis');return false}
+   if(v.nasc&&idade(v.nasc)<18&&!v.resp.trim()){toast('Informe o responsável pelo menor de idade');return false}
+   if(o.enrol.some(x=>x.id!=id&&x.ofi==v.ofi&&x.nome.trim().toLowerCase()==v.nome.trim().toLowerCase())&&!confirm('Esta pessoa já está inscrita nesta oficina. Salvar mesmo assim?'))return false}
+  if(e=='bookings'){if(v.fim<=v.ini){toast('O horário final precisa ser depois do inicial');return false}
+   const c=o.bookings.find(x=>x.id!=id&&x.st!='Cancelado'&&x.data==v.data&&x.esp.trim().toLowerCase()==v.esp.trim().toLowerCase()&&v.ini<x.fim&&v.fim>x.ini);
+   if(c){toast('Conflito com a reserva de '+c.quem+', das '+c.ini+' às '+c.fim);return false}}
+  if(id)Object.assign(r,v);else o[e].push({id:uid(),...v});save();render();toast('Registro salvo')})}
+function del(e,id){const o=O();
+ if(e=='families'&&o.deliveries.some(d=>d.fam==id)){toast('Este assistido tem entregas. Use Inativar ou Anonimizar para preservar o histórico.');return}
+ if(e=='items'&&(o.donations.some(d=>d.item==id)||o.deliveries.some(d=>d.item==id))){toast('Este item já tem movimentações e não pode ser excluído.');return}
+ if(e=='workshops'&&o.enrol.some(x=>x.ofi==id)){toast('Esta oficina tem inscrições. Encerre a oficina em vez de excluir.');return}
+ if(e=='agenda'&&o.tickets.some(x=>x.ev==id)){toast('Esta atividade tem público registrado e não pode ser excluída. Use Cancelar.');return}
+ if(confirm('Excluir este registro?')){o[e]=o[e].filter(x=>x.id!=id);save();render();toast('Registro excluído')}}
+const csvOf=(o,e)=>csv(FF(e).map(f=>f[1]),o[e].map(r=>FF(e).map(([k,,t])=>show(o,k,t,r))),e+'-'+today());
+function hist(id){const o=O(),f=o.families.find(x=>x.id==id),L=o.deliveries.filter(d=>d.fam==id).sort((a,b)=>a.data<b.data?1:-1),last=L[0]?Math.floor((Date.now()-new Date(L[0].data+'T12:00'))/864e5):null;
+ modal(esc(f.nome),`<p>${L.length} entrega(s). ${L.length?'Última: '+fmt(L[0].data)+' (há '+last+' dias).':'Nenhuma entrega ainda.'}</p>${last!==null&&last>30?'<div class="card al">Sem receber há mais de 30 dias.</div>':''}${L.length?`<div class="tw"><table>${L.map(d=>`<tr><td>${fmt(d.data)}</td><td>${esc(show(o,'item','sel:items',d))}</td><td>${num(d.qtd)}</td><td>${esc(d.rec||'')}</td></tr>`).join('')}</table></div>`:''}`,()=>{},'Fechar')}
+function recibo(id){const o=O(),r=o.donations.find(x=>x.id==id),i=o.items.find(x=>x.id==r.item)||{},g=rec(),w=open('','_blank');if(!w){toast('Libere os pop-ups para imprimir o recibo');return}
+ w.document.write(`<!doctype html><meta charset="utf-8"><title>Recibo de doação</title><body style="font:16px Segoe UI,sans-serif;max-width:600px;margin:40px auto;color:#000"><h2>${esc(g.nome)}</h2><p>${esc(g.cidade||'')}</p><h3>Recibo de doação</h3><p>Recebemos de <b>${esc(r.doador||'doador não identificado')}</b>, em ${fmt(r.data)}, a doação de <b>${num(r.qtd)} ${esc(i.un||'')} de ${esc(i.nome||'—')}</b>${r.val?' (validade '+fmt(r.val)+')':''}.</p><p>Agradecemos a sua generosidade.</p><p style="margin-top:70px;border-top:1px solid #000;padding-top:6px;text-align:center">${esc(o.resp||'Responsável')}</p></body>`);w.document.close();setTimeout(()=>w.print(),300)}
+
+async function newOrg(v){if(v.senha.length<6){toast('A senha precisa ter ao menos 6 caracteres');return false}
+ const id=uid(),salt=crypto.getRandomValues(new Uint8Array(16)),k=await kdf(v.senha,salt),d={resp:v.resp,items:[],families:[],donations:[],deliveries:[],volunteers:[]};
+ DB.orgs.push({id,nome:v.nome.trim(),cidade:v.cidade,tipo:v.tipo,salt:b64(salt),...await enc(d,k)});await save();render();toast('Organização cadastrada')}
+function enter(id){const r=DB.orgs.find(x=>x.id==id);modal('Entrar em '+esc(r.nome),'<label>Senha<input name="s" type="password" required autofocus></label>',async v=>{let d,k;
+ try{k=await kdf(v.s,ub(r.salt));d=await dec(r,k)}catch(e){toast('Senha incorreta');return false}
+ ['items','families','donations','deliveries','volunteers','agenda','members','finance','intents','regs','groups','assets','artists','works','workshops','enrol','tickets','bookings','cash','projs'].forEach(k=>d[k]=d[k]||[]);S={d,k};cur=id;tab='dash';q='';render()},'Entrar')}
+function pw(rm){const r=rec();modal(rm?'Excluir organização':'Alterar senha',`<label>Senha atual<input name="a" type="password" required></label>${rm?'':'<label>Nova senha<input name="n" type="password" required minlength="6"></label>'}`,async v=>{
+ try{await dec(r,await kdf(v.a,ub(r.salt)))}catch(e){toast('Senha atual incorreta');return false}
+ if(rm){if(!confirm('Excluir '+r.nome+' e todos os seus dados?'))return false;DB.orgs=DB.orgs.filter(x=>x.id!=r.id);cur=S=null;await save();render();toast('Organização excluída')}
+ else{const s=crypto.getRandomValues(new Uint8Array(16));S.k=await kdf(v.n,s);r.salt=b64(s);await save();toast('Senha alterada')}},rm?'Excluir':'Alterar')}
+function imp(file){const fr=new FileReader(),B=/^[A-Za-z0-9+\/=]+$/;fr.onload=()=>{try{const x=JSON.parse(fr.result),L=x.orgs||[x];
+ L.forEach(n=>{if(!/^[a-z0-9]+$/.test(n.id||'')||!n.nome||![n.salt,n.iv,n.ct].every(s=>typeof s=='string'&&B.test(s)))throw 0});
+ L.forEach(n=>{const m={id:n.id,nome:String(n.nome),cidade:String(n.cidade||''),tipo:TP[n.tipo]?n.tipo:'ong',salt:n.salt,iv:n.iv,ct:n.ct,bk:n.bk},i=DB.orgs.findIndex(o=>o.id==n.id);
+  if(i>=0&&!confirm('A organização "'+m.nome+'" já existe aqui. Substituir os dados atuais?'))return;if(i>=0)DB.orgs[i]=m;else DB.orgs.push(m)});
+ save();render();toast('Backup importado. Entre com a senha da organização.')}catch(e){toast('Arquivo inválido')}};fr.readAsText(file)}
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,id,e:en}=b.dataset,o=O();
+ const fam=()=>o[en||'families'].find(x=>x.id==id),AN={families:['doc','tel','end','obs','nasc'],artists:['tel','nasc','obs'],enrol:['tel','nasc','resp']};
+ const A={new:()=>modal('Cadastrar organização','<label>Tipo<select name="tipo"><option value="cul">Grupo, espaço ou entidade cultural</option><option value="ong">ONG</option><option value="cat">Igreja católica</option><option value="ev">Igreja evangélica</option></select></label><label>Nome da organização, igreja ou grupo<input name="nome" required></label><label>Cidade<input name="cidade"></label><label>Responsável (presidente, diretor, padre ou pastor)<input name="resp"></label><label>Senha (mín. 6 caracteres)<input name="senha" type="password" required minlength="6"></label>',newOrg,'Cadastrar'),
+ imp:()=>$('#fi').click(),enter:()=>enter(id),out:()=>{cur=S=null;render()},tab:()=>{tab=id;q='';render()},
+ add:()=>edit(en),edit:()=>edit(en,id),del:()=>del(en,id),csv:()=>csvOf(o,en),print:()=>print(),hist:()=>hist(id),recibo:()=>recibo(id),
+ ina:()=>{const f=fam();f.ativo=f.ativo===false;save();render();toast(f.ativo?'Cadastro reativado':'Cadastro inativado')},
+ anon:()=>{const f=fam();if(!confirm('Anonimizar '+f.nome+'? Nome, contatos e demais dados pessoais serão apagados. O histórico é mantido. Não dá para desfazer.'))return;
+  const z={nome:'Anônimo '+f.id.slice(0,4),lgpd:false,ativo:false};AN[en||'families'].forEach(k=>z[k]='');Object.assign(f,z);save();render();toast('Dados anonimizados')},
+ repcsv:()=>{if(T_().cu)return csvc(o);const c=calc(o);csv(['Tipo','Data','Pessoa','Item','Quantidade'],[...c.d.map(r=>['Doação',fmt(r.data),r.doador,show(o,'item','sel:items',r),r.qtd]),...c.v.map(r=>['Entrega',fmt(r.data),show(o,'fam','sel:families',r),show(o,'item','sel:items',r),r.qtd])],'relatorio-'+today())},
+ bak:async()=>{const r=rec();r.bk=Date.now();await save();dl(JSON.stringify(r),'backup-'+r.nome.replace(/\W+/g,'-').toLowerCase()+'-'+today()+'.json','application/json');render();toast('Backup criptografado exportado')},
+ bkall:async()=>{DB.orgs.forEach(x=>x.bk=Date.now());await save();dl(JSON.stringify({orgs:DB.orgs}),'backup-todas-as-organizacoes-'+today()+'.json','application/json');render();toast('Backup de todas as organizações exportado')},
+ recf:()=>recf(id),recc:()=>recc(id),div:()=>divulga(id),cp:()=>copia(),wa:()=>wapp(),poster:()=>poster(id),st:()=>{const r=o[en||'agenda'].find(x=>x.id==id);r.st=b.dataset.v;save();render();toast('Situação atualizada')},pw:()=>pw(0),rm:()=>pw(1)};A[a]&&A[a]()});
+document.addEventListener('input',e=>{if(e.target.id=='q'){q=e.target.value;$('#tb').innerHTML=tbl(O(),tab)}});
+document.addEventListener('change',e=>{if(e.target.dataset.r){R[e.target.dataset.r]=e.target.value;render()}if(e.target.id=='fi'&&e.target.files[0]){imp(e.target.files[0]);e.target.value=''}});
+render();
+(function(){const s=$('#splash'),done=()=>{s.classList.add('out');setTimeout(()=>s.remove(),600)};setTimeout(done,1800);s.addEventListener('click',done)})();
+</script>
+</body>
+</html>
